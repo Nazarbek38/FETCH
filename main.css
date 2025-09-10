@@ -1,0 +1,159 @@
+:root {
+  --bg: radial-gradient(circle at top, #0f0c29, #302b63, #24243e);
+  --card-bg: rgba(20, 20, 30, 0.8);
+  --border-neon: linear-gradient(90deg, #ff007f, #00f0ff, #ffdd00, #ff007f);
+  --text: #fff;
+  --muted: #bbb;
+  --accent: #ff007f;
+  --shadow: 0 0 20px rgba(255, 0, 128, 0.7), 0 0 40px rgba(0, 240, 255, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Orbitron", "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  color: var(--text);
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  padding: 28px;
+  border-radius: 18px;
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  margin-bottom: 24px;
+  font-size: 34px;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #ff007f, #00f0ff, #ffdd00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 20px #ff007f99;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.controls input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  outline: none;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  transition: all 0.3s ease;
+}
+
+.controls input::placeholder {
+  color: var(--muted);
+}
+
+.controls input:focus {
+  border-image: var(--border-neon) 1;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.controls button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: transform 0.25s, box-shadow 0.3s;
+  box-shadow: var(--shadow);
+}
+
+.controls button:hover {
+  transform: scale(1.05);
+}
+
+.status {
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.users-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.user-card {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 16px;
+  border: 2px solid transparent;
+  border-image: var(--border-neon) 1;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.user-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 0 30px #ff007f88, 0 0 60px #00f0ff66;
+}
+
+.user-card h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: #ffdd00;
+  text-shadow: 0 0 6px #ff007f;
+}
+
+.user-card small {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+.user-card p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.user-card b {
+  color: #00f0ff;
+}
+
+a {
+  color: #ffb347;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a:hover {
+  color: #fff;
+  text-shadow: 0 0 10px #ff007f;
+}
